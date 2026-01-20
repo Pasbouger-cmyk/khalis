@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O.P.A.L.E. - Observatoire Pour l'Action Locale et l'Emploi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        body {
+            scroll-behavior: smooth;
+        }
+        .bg-bleu-republique {
+            background-color: #000091;
+        }
+        .text-bleu-republique {
+            color: #000091;
+        }
+        .border-bleu-republique {
+            border-color: #000091;
+        }
+        .hover-bleu-republique:hover {
+            background-color: #1212FF;
+        }
+        .bg-cyan-territoire {
+            background-color: #009081;
+        }
+        .text-cyan-territoire {
+            color: #009081;
+        }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 145, 0.92) 0%, rgba(0, 144, 129, 0.85) 100%);
+        }
+        .badge-officiel {
+            box-shadow: 0 4px 20px rgba(0, 0, 145, 0.15);
+            transition: all 0.3s ease;
+        }
+        .badge-officiel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 145, 0.25);
+        }
+        .section-divider {
+            height: 4px;
+            width: 80px;
+            background: linear-gradient(90deg, #000091 0%, #009081 100%);
+            margin: 0 auto;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Header Navigation -->
+    <header class="bg-white shadow-sm fixed w-full top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-bleu-republique text-white p-2.5 rounded-lg">
+                        <i class="fas fa-search-location text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-bleu-republique">O.P.A.L.E.</h1>
+                        <p class="text-xs text-gray-600 -mt-1">Observatoire Pour l'Action Locale et l'Emploi</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#constat" class="text-gray-700 hover:text-bleu-republique font-medium transition">Le Constat</a>
+                    <a href="#label" class="text-gray-700 hover:text-bleu-republique font-medium transition">Le Label</a>
+                    <a href="#maires" class="text-gray-700 hover:text-bleu-republique font-medium transition">Pour les Maires</a>
+                    <a href="#entreprises" class="text-gray-700 hover:text-bleu-republique font-medium transition">Pour les Entreprises</a>
+                    <a href="#espace-elus" class="bg-bleu-republique hover-bleu-republique text-white px-6 py-2.5 rounded-md font-semibold transition shadow-md">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Espace Élus
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center mt-16" style="background-image: url('https://source.unsplash.com/1600x900/?french-town,city-hall,handshake-business'); background-size: cover; background-position: center;">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center text-white animate-fade-in-up">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-block bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-white/20">
+                    <span class="text-sm font-medium">🇫🇷 Dispositif soutenu par l'État</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Le Partenaire des Territoires<br>pour le <span class="text-cyan-territoire">Plein Emploi</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-100 font-light leading-relaxed">
+                    Nous connectons les besoins des entreprises locales avec les talents invisibles de vos communes.<br>
+                    <span class="font-semibold">Dispositif 100% financé par l'État.</span>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+                    <a href="#label" class="bg-white text-bleu-republique px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition shadow-xl">
+                        <i class="fas fa-award mr-2"></i>Découvrir le Label Territoire Engagé
+                    </a>
+                    <a href="#constat" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/10 transition">
+                        <i class="fas fa-book-open mr-2"></i>Notre Approche
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- Notre Philosophie Section -->
+    <section id="constat" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-bleu-republique mb-4">Notre Philosophie</h2>
+                <div class="section-divider mb-8"></div>
+                <p class="text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed font-light">
+                    "L'emploi ne se décrète pas dans les ministères, il se construit au cœur des bassins de vie.
+                    L'<strong>O.P.A.L.E.</strong> audite, détecte et forme les talents locaux pour répondre aux besoins immédiats des TPE/PME."
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mt-16">
+                <!-- Observer & Auditer -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl border-2 border-gray-200 hover:border-bleu-republique transition">
+                    <div class="bg-bleu-republique text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-binoculars text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Observer & Auditer</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Analyse fine des besoins des entreprises et des compétences disponibles sur chaque territoire.
+                    </p>
+                </div>
+
+                <!-- Détecter & Orienter -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl border-2 border-gray-200 hover:border-bleu-republique transition">
+                    <div class="bg-cyan-territoire text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-compass text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Détecter & Orienter</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Identification des talents invisibles et orientation vers les opportunités locales adaptées.
+                    </p>
+                </div>
+
+                <!-- Former & Intégrer -->
+                <div class="text-center p-8 bg-gray-50 rounded-xl border-2 border-gray-200 hover:border-bleu-republique transition">
+                    <div class="bg-bleu-republique text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Former & Intégrer</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Formation sur-mesure financée à 100% et accompagnement jusqu'à l'intégration durable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Le Label Section -->
+    <section id="label" class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-block bg-bleu-republique text-white px-6 py-2 rounded-full mb-6">
+                    <i class="fas fa-certificate mr-2"></i>
+                    <span class="font-semibold">Label National</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold text-bleu-republique mb-4">Territoire Engagé pour l'Emploi</h2>
+                <div class="section-divider mb-8"></div>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                    Un label national en 3 niveaux qui valorise l'engagement de votre commune dans la lutte pour l'emploi local.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Niveau 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg badge-officiel border-t-4 border-gray-400">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-24 h-24 bg-gray-100 rounded-full mb-6">
+                            <i class="fas fa-handshake text-4xl text-gray-600"></i>
+                        </div>
+                        <div class="bg-gray-100 text-gray-700 px-4 py-1 rounded-full inline-block mb-4 text-sm font-semibold">
+                            NIVEAU 1
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Commune Signataire</h3>
+                        <div class="h-1 w-16 bg-gray-400 mx-auto mb-6"></div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            L'engagement politique : signature de la charte et adhésion aux valeurs de l'O.P.A.L.E.
+                        </p>
+                        <ul class="text-left space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-gray-500 mr-3 mt-1"></i>
+                                <span>Signature de la charte officielle</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-gray-500 mr-3 mt-1"></i>
+                                <span>Communication sur l'engagement</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-gray-500 mr-3 mt-1"></i>
+                                <span>Accès aux ressources O.P.A.L.E.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Niveau 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl badge-officiel border-t-4 border-cyan-territoire transform md:scale-105">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-24 h-24 bg-cyan-50 rounded-full mb-6">
+                            <i class="fas fa-users text-4xl text-cyan-territoire"></i>
+                        </div>
+                        <div class="bg-cyan-territoire text-white px-4 py-1 rounded-full inline-block mb-4 text-sm font-semibold">
+                            NIVEAU 2
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Territoire Actif</h3>
+                        <div class="h-1 w-16 bg-cyan-territoire mx-auto mb-6"></div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            La première insertion réussie : action concrète sur le terrain avec résultats mesurables.
+                        </p>
+                        <ul class="text-left space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-cyan-territoire mr-3 mt-1"></i>
+                                <span>Au moins 1 insertion réussie</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-cyan-territoire mr-3 mt-1"></i>
+                                <span>Partenariats entreprises locales</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-cyan-territoire mr-3 mt-1"></i>
+                                <span>Badge digital officiel</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Niveau 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg badge-officiel border-t-4 border-bleu-republique">
+                    <div class="text-center">
+                        <div class="inline-flex items-center justify-center w-24 h-24 bg-blue-50 rounded-full mb-6">
+                            <i class="fas fa-trophy text-4xl text-bleu-republique"></i>
+                        </div>
+                        <div class="bg-bleu-republique text-white px-4 py-1 rounded-full inline-block mb-4 text-sm font-semibold">
+                            NIVEAU 3
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Territoire d'Excellence</h3>
+                        <div class="h-1 w-16 bg-bleu-republique mx-auto mb-6"></div>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            L'impact durable : reconnaissance nationale avec panneau d'entrée de ville officiel.
+                        </p>
+                        <ul class="text-left space-y-3 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-bleu-republique mr-3 mt-1"></i>
+                                <span>5+ insertions durables réussies</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-bleu-republique mr-3 mt-1"></i>
+                                <span>Panneau entrée de ville officiel</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-bleu-republique mr-3 mt-1"></i>
+                                <span>Rayonnement régional</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-block bg-bleu-republique hover-bleu-republique text-white px-8 py-4 rounded-lg font-bold text-lg transition shadow-lg">
+                    <i class="fas fa-pen mr-2"></i>Candidater au Label
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pourquoi nous rejoindre - Double Cible -->
+    <section id="maires" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-bleu-republique mb-4">Pourquoi nous rejoindre ?</h2>
+                <div class="section-divider mb-8"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Pour les Maires -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-10 rounded-2xl shadow-lg border-2 border-bleu-republique">
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="bg-bleu-republique text-white p-4 rounded-full">
+                            <i class="fas fa-landmark text-4xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-bleu-republique text-center mb-6">Pour les Élus & Maires</h3>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-euro-sign text-cyan-territoire text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Zéro coût budgétaire</h4>
+                                <p class="text-gray-600 text-sm">Dispositif entièrement financé par l'État</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-medal text-cyan-territoire text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Valorisation immédiate</h4>
+                                <p class="text-gray-600 text-sm">Label officiel et reconnaissance nationale</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-hands-helping text-cyan-territoire text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Accompagnement clé en main</h4>
+                                <p class="text-gray-600 text-sm">Notre équipe gère tout de A à Z</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-chart-line text-cyan-territoire text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Impact mesurable</h4>
+                                <p class="text-gray-600 text-sm">Tableau de bord et reporting trimestriel</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="block text-center bg-bleu-republique hover-bleu-republique text-white px-6 py-4 rounded-lg font-bold transition shadow-md">
+                        <i class="fas fa-file-download mr-2"></i>Télécharger la Charte
+                    </a>
+                </div>
+
+                <!-- Pour les Entreprises -->
+                <div id="entreprises" class="bg-gradient-to-br from-cyan-50 to-teal-100 p-10 rounded-2xl shadow-lg border-2 border-cyan-territoire">
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="bg-cyan-territoire text-white p-4 rounded-full">
+                            <i class="fas fa-building text-4xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-cyan-territoire text-center mb-6">Pour les Entreprises</h3>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-gift text-bleu-republique text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Recrutez sans frais</h4>
+                                <p class="text-gray-600 text-sm">Aucun coût de recrutement ou formation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-chalkboard-teacher text-bleu-republique text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Formation sur-mesure</h4>
+                                <p class="text-gray-600 text-sm">Financée à 100% selon vos besoins métiers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-map-marker-alt text-bleu-republique text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Candidats locaux motivés</h4>
+                                <p class="text-gray-600 text-sm">Profils pré-qualifiés de votre bassin d'emploi</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start bg-white p-4 rounded-lg shadow-sm">
+                            <i class="fas fa-headset text-bleu-republique text-xl mr-4 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Suivi personnalisé</h4>
+                                <p class="text-gray-600 text-sm">Accompagnement durant toute l'intégration</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="block text-center bg-cyan-territoire hover:bg-teal-700 text-white px-6 py-4 rounded-lg font-bold transition shadow-md">
+                        <i class="fas fa-briefcase mr-2"></i>Proposer une offre
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preuve Sociale & Impact -->
+    <section class="py-20 bg-gradient-to-br from-bleu-republique to-cyan-territoire text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Notre Impact sur les Territoires</h2>
+                <p class="text-xl text-blue-100">Une présence grandissante partout en France</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
+                <div class="text-center bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20">
+                    <div class="text-5xl font-bold mb-2">1500+</div>
+                    <div class="text-lg text-blue-100">Heures de formation financées</div>
+                </div>
+                <div class="text-center bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20">
+                    <div class="text-5xl font-bold mb-2">50+</div>
+                    <div class="text-lg text-blue-100">Territoires à l'étude</div>
+                </div>
+                <div class="text-center bg-white/10 backdrop-blur-sm p-8 rounded-xl border border-white/20">
+                    <div class="text-5xl font-bold mb-2">100%</div>
+                    <div class="text-lg text-blue-100">Financé par l'État</div>
+                </div>
+            </div>
+
+            <!-- Carte de France stylisée -->
+            <div class="max-w-3xl mx-auto bg-white/5 backdrop-blur-sm p-12 rounded-2xl border border-white/20">
+                <div class="text-center mb-8">
+                    <i class="fas fa-map-marked-alt text-8xl text-white/30"></i>
+                    <h3 class="text-2xl font-bold mt-6">Expansion Nationale en Cours</h3>
+                    <p class="text-blue-100 mt-2">De nouveaux territoires nous rejoignent chaque mois</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Île-de-France</span>
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Hauts-de-France</span>
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Occitanie</span>
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Nouvelle-Aquitaine</span>
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Auvergne-Rhône-Alpes</span>
+                    <span class="bg-white/20 px-4 py-2 rounded-full text-sm">Provence-Alpes-Côte d'Azur</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Logo et Description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="bg-bleu-republique text-white p-2 rounded-lg">
+                            <i class="fas fa-search-location text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">O.P.A.L.E.</h3>
+                            <p class="text-xs text-gray-400">Observatoire Pour l'Action Locale et l'Emploi</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Association loi 1901 œuvrant pour le plein emploi dans les territoires français par la détection,
+                        la formation et l'insertion des talents locaux.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Liens Rapides -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Liens Rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#constat" class="hover:text-white transition">Notre Philosophie</a></li>
+                        <li><a href="#label" class="hover:text-white transition">Le Label</a></li>
+                        <li><a href="#maires" class="hover:text-white transition">Pour les Élus</a></li>
+                        <li><a href="#entreprises" class="hover:text-white transition">Pour les Entreprises</a></li>
+                        <li><a href="#" class="hover:text-white transition">Nous Contacter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Informations Légales -->
+                <div>
+                    <h4 class="text-white font-bold mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Mentions Légales</a></li>
+                        <li><a href="#" class="hover:text-white transition">Politique de Confidentialité</a></li>
+                        <li><a href="#" class="hover:text-white transition">CGU</a></li>
+                        <li><a href="#" class="hover:text-white transition">Accessibilité</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Séparateur -->
+            <div class="border-t border-gray-700 pt-8">
+                <!-- Mention Légale Importante -->
+                <div class="bg-gray-800 p-6 rounded-lg mb-6">
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        <i class="fas fa-info-circle text-cyan-territoire mr-2"></i>
+                        <strong class="text-white">Mention Légale :</strong> Dispositif opéré techniquement par [Nom SAS],
+                        organisme de formation certifié Qualiopi. L'O.P.A.L.E. est une association régie par la loi 1901.
+                        Numéro RNA : [À compléter] | SIRET : [À compléter]
+                    </p>
+                </div>
+
+                <!-- Partenaires -->
+                <div class="mb-6">
+                    <h4 class="text-white font-semibold mb-4 text-center">Nos Partenaires Officiels</h4>
+                    <div class="flex flex-wrap justify-center items-center gap-8 opacity-60">
+                        <div class="bg-white px-6 py-3 rounded text-bleu-republique font-bold text-sm">
+                            <i class="fas fa-flag mr-2"></i>République Française
+                        </div>
+                        <div class="bg-white px-6 py-3 rounded text-bleu-republique font-bold text-sm">
+                            <i class="fas fa-briefcase mr-2"></i>France Travail
+                        </div>
+                        <div class="bg-white px-6 py-3 rounded text-bleu-republique font-bold text-sm">
+                            <i class="fas fa-certificate mr-2"></i>Qualiopi
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Copyright -->
+                <div class="text-center text-gray-500 text-sm">
+                    <p>&copy; 2026 O.P.A.L.E. - Observatoire Pour l'Action Locale et l'Emploi. Tous droits réservés.</p>
+                    <p class="mt-2">Conçu avec <i class="fas fa-heart text-red-500"></i> pour les territoires français</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bouton Retour en haut -->
+    <a href="#" class="fixed bottom-8 right-8 bg-bleu-republique hover-bleu-republique text-white p-4 rounded-full shadow-lg transition z-40">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </a>
+
+</body>
+</html>
